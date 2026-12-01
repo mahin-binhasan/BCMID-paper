@@ -1,0 +1,22 @@
+# Dataset and derived images: never in the repository (BCMID v3 is on Zenodo, doi:10.5281/zenodo.19402690)
+BCMID.zip
+data/
+clean/
+*.png
+*.jpg
+
+# Per-record fields extracted from the radiology reports
+audit_patients.csv
+
+# Model weights, run outputs and caches
+*.pth
+BCMID_runs/
+__pycache__/
+*.pyc
+.venv*/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+paper/build.log
