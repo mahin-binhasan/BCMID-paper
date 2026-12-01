@@ -18,7 +18,7 @@ The dataset is **not** included. BCMID v3 is available on Zenodo (doi:10.5281/ze
 | `notebooks/BCMID_Edge1_MissingModality.ipynb` | Missing-modality tests and modality dropout (Table VII, RQ2). The "Edge1" name is historical; it contains no compression or deployment code |
 | `notebooks/BCMID_EncoderDecoder_Pretraining.ipynb` | Encoder–decoder (masked-image) pretraining of EfficientNet-B0, then the unchanged B0 fine-tuning |
 | `notebooks/BCMID_Hybrid_B0_EncDec.ipynb` | Encoder–decoder B0 and the hybrid (equal-weight mean of plain and encoder–decoder B0) vs plain B0 (RQ4, Tables IX–X) |
-| `results/encoder_decoder/kaggle_hybrid_run_with_outputs.ipynb` | The Kaggle run of the hybrid notebook with its printed results: the record of the RQ4 numbers |
+| `results/encoder_decoder/encdeclast-py.ipynb` | The Kaggle run (notebook `encdeclast.py`) of the hybrid notebook with its printed results: the record of the RQ4 numbers |
 | `notebooks/BCMID_EncDec_Improve_B0.ipynb` | Planned, not yet run: encoder–decoder B0 with ghost batch norm, and its hybrid |
 | `notebooks/BCMID_B0_Variants.ipynb` | Planned, not yet run: EfficientNet-B0 with ghost batch norm, Noisy Student weights, 768 px mammograms |
 | `tools/build_*.py`, `tools/edge_common.py` | Scripts that generate the notebooks (`edge_common.py` holds shared setup and metric cells) |
