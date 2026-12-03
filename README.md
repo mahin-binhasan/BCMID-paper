@@ -13,14 +13,12 @@ The dataset is **not** included. BCMID v3 is available on Zenodo (doi:10.5281/ze
 | Folder / file | What it is |
 | --- | --- |
 | `paper/main.tex`, `paper/BCMID_Multimodal_Paper.pdf` | The paper (IEEE conference format; compiles with `pdflatex`, two passes) |
-| `notebooks/BCMID_Phase1_Colab.ipynb`, `BCMID_Phase1_Kaggle.ipynb` | Unimodal training of the three backbones on the first patient-level split |
-| `notebooks/BCMID_RepeatedCV_FeatureFusion.ipynb` | Repeated cross-validation (3 splits × 5 folds), late and feature-level fusion (Tables V, VI, VIII) |
-| `notebooks/BCMID_Edge1_MissingModality.ipynb` | Missing-modality tests and modality dropout (Table VII, RQ2). The "Edge1" name is historical; it contains no compression or deployment code |
-| `notebooks/BCMID_EncoderDecoder_Pretraining.ipynb` | Encoder–decoder (masked-image) pretraining of EfficientNet-B0, then the unchanged B0 fine-tuning |
-| `notebooks/BCMID_Hybrid_B0_EncDec.ipynb` | Encoder–decoder B0 and the hybrid (equal-weight mean of plain and encoder–decoder B0) vs plain B0 (RQ4, Tables IX–X) |
-| `results/encoder_decoder/encdeclast-py.ipynb` | The Kaggle run (notebook `encdeclast.py`) of the hybrid notebook with its printed results: the record of the RQ4 numbers |
-| `tools/build_*.py`, `tools/edge_common.py` | Scripts that generate the notebooks (`edge_common.py` holds shared setup and metric cells) |
-| `prep/` | Image cleaning (`bcmid_prep.py`), dataset audit and the patient-level fold files (`prep/out/folds.csv`) |
+| `prep/` | Dataset audit (`dataset_audit.py`), image cleaning (`bcmid_prep.py`, `run_prep.py`) and the patient-level folds (`make_folds_report.py`, `make_repeat_folds.py`, `prep/out/folds.csv`): Section III-A to III-C |
+| `notebooks/BCMID_Phase1_Colab.ipynb` | Training of the three backbones on the first patient-level split (split 1 of the repeated CV) |
+| `notebooks/BCMID_RepeatedCV_FeatureFusion.ipynb` | Repeated cross-validation (3 splits × 5 folds), single modalities, late and intermediate fusion (Tables V, VI, VIII; RQ1, RQ3) |
+| `notebooks/BCMID_MissingModality.ipynb` | Missing-modality tests and modality dropout (Table VII; RQ2) |
+| `notebooks/BCMID_Hybrid_B0_EncDec.ipynb` | Encoder–decoder pretraining of EfficientNet-B0 and the hybrid with plain B0 (Tables IX–X; RQ4) |
+| `results/encoder_decoder/encdeclast-py.ipynb` | The Kaggle run of the hybrid notebook with its printed results: the record of the RQ4 numbers |
 | `stats/` | DeLong test, Holm correction, bootstrap confidence intervals, Youden threshold, and their tests |
 
 ## Protocol in brief
@@ -32,6 +30,6 @@ The dataset is **not** included. BCMID v3 is available on Zenodo (doi:10.5281/ze
 
 ## Running
 
-The notebooks run on Kaggle or Colab (GPU T4). On Kaggle, attach the BCMID dataset (and, for the encoder–decoder
-notebooks, the plain-B0 predictions as a dataset with a `repeated_cv/preds` folder), then use
+The notebooks run on Kaggle or Colab (GPU T4), in the order listed above. On Kaggle, attach the BCMID dataset (and, for
+the hybrid notebook, the plain-B0 predictions as a dataset with a `repeated_cv/preds` folder), then use
 **Save Version → Save & Run All** so that the outputs are kept.
