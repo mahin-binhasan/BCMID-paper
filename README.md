@@ -1,6 +1,6 @@
-# Multimodal Deep Learning for Breast Cancer Detection (BCMID) — research paper
+# Multimodal Deep Learning for Breast Cancer Detection (BCMID) — research paper code
 
-Code and paper for classifying BCMID examinations as suspicious (BI-RADS 4–6) or non-suspicious (BI-RADS 1–3) from
+Code for classifying BCMID examinations as suspicious (BI-RADS 4–6) or non-suspicious (BI-RADS 1–3) from
 mammography (MG) and ultrasound (US), with EfficientNet-B0, MobileNetV3-Large and ResNet-18, late and feature-level
 fusion, missing-modality tests, and masked-image encoder–decoder pretraining of EfficientNet-B0.
 
@@ -12,7 +12,6 @@ The dataset is **not** included. BCMID v3 is available on Zenodo (doi:10.5281/ze
 
 | Folder / file | What it is |
 | --- | --- |
-| `paper/main.tex`, `paper/BCMID_Multimodal_Paper.pdf` | The paper (IEEE conference format; compiles with `pdflatex`, two passes) |
 | `prep/` | Dataset audit (`dataset_audit.py`), image cleaning (`bcmid_prep.py`, `run_prep.py`) and the patient-level folds (`make_folds_report.py`, `make_repeat_folds.py`, `prep/out/folds.csv`): Section III-A to III-C |
 | `notebooks/BCMID_Phase1_Colab.ipynb` | Training of the three backbones on the first patient-level split (split 1 of the repeated CV) |
 | `notebooks/BCMID_RepeatedCV_FeatureFusion.ipynb` | Repeated cross-validation (3 splits × 5 folds), single modalities, late and intermediate fusion (Tables V, VI, VIII; RQ1, RQ3) |
